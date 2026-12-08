@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers (static assets). Alternative: `npx wrangler pages deploy out`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chai-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
