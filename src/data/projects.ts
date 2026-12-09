@@ -6,6 +6,7 @@ import type { MinorProject, Project } from "./types";
  * Audit (Dec 2026):
  * - MEMORA and APJ Tour Travel: public repositories and live sites checked → "verified".
  * - Hell House Money: audited from local source (D:\jajan_furkon) and the live site → "verified".
+ * - Hitungin: built in this workspace (D:\Chai Money Engine), live site and public repo checked → "verified".
  * - Mochi Notes: audited from the local source code (D:\notes) → "verified", status in development.
  * - USAKU, NetBoost, KIDORA, ChaiFit, Jadwal Piket: audited from local source and READMEs;
  *   device screenshots from D:\Debug-Portfolio-Apps (cleaned, personal data excluded) → "verified".
@@ -150,6 +151,49 @@ export const projects: Project[] = [
     liveUrl: "https://jajan-furkon.muhammad0chairul.workers.dev/",
     statusNote:
       "Live. Access requires an account, so the public link shows only the sign-in page. The source code is private.",
+  },
+  {
+    slug: "hitungin",
+    name: "Hitungin",
+    tagline: "Free everyday money calculators for Indonesians",
+    category: "Web tools · static site",
+    status: "live",
+    verification: "verified",
+    summary:
+      "A fast, mobile-first collection of seven free calculators for everyday Indonesian money questions — bill splitting, discounts, seller profit, take-home pay, holiday allowance (THR), zakat and loan interest — deployed on Cloudflare Workers.",
+    overview:
+      "Hitungin answers the money questions people search for every day, in plain Indonesian and without sign-up. Each calculator lives on its own search-friendly page, explains its formula and assumptions, and lets visitors share the result straight to a WhatsApp group.",
+    problem:
+      "Everyday money maths is easy to get wrong: stacked discounts that look bigger than they are, marketplace fees that quietly eat a seller's margin, flat loan rates that hide the real cost, and group bills split evenly even when orders differ.",
+    solution:
+      "A dependency-free static site where all calculations run in the visitor's browser, so no figures ever leave the device. A small Python build script assembles every page from shared layout, styles and helpers, and generates clean URLs, canonical tags and the sitemap.",
+    architecture: [
+      { name: "Pages", detail: "Hand-written HTML fragments per calculator, wrapped by a Python build script into full pages with SEO metadata, breadcrumbs, cross-links and a 404 page." },
+      { name: "Logic", detail: "Vanilla JavaScript with a shared helper for rupiah formatting, live recalculation, clipboard and WhatsApp sharing — no framework, no tracking." },
+      { name: "Calculations", detail: "Item-level bill splitting with proportional tax, service and vouchers; stacked discounts and capped cashback; seller margin and recommended price; progressive PPh 21 with PTKP and BPJS caps; proportional THR; zakat nisab checks; flat vs annuity loans with the effective rate solved by bisection." },
+      { name: "Hosting", detail: "Cloudflare Workers static assets with clean URLs, deployed with Wrangler." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Python (build script)", "Cloudflare Workers", "Wrangler"],
+    features: [
+      "Bill splitter: assign each item to the people who shared it, with tax, service, delivery and voucher split fairly",
+      "Discount and cashback calculator that shows the real saving of stacked promotions",
+      "Seller profit calculator with marketplace fees, cost of goods, ads and a recommended selling price",
+      "Take-home pay estimate with BPJS deductions and annualised PPh 21 by PTKP status",
+      "THR, zakat (income, wealth and fitrah) and loan calculators with the true effective interest rate",
+      "Results shareable to WhatsApp or copied in one tap",
+      "All calculations run on the device — nothing is stored or sent",
+      "Each tool explains its formula and assumptions, with a clear estimate disclaimer",
+    ],
+    screenshots: [
+      { src: "/projects/hitungin-cover.webp", alt: "Hitungin home page listing seven free money calculators", width: 1440, height: 900 },
+      { src: "/projects/hitungin-seller.webp", alt: "Seller profit calculator showing net profit per order after marketplace fees", width: 1440, height: 900 },
+      { src: "/projects/hitungin-patungan.webp", alt: "Bill-splitting calculator with people and shared order items", width: 1440, height: 900 },
+      { src: "/projects/hitungin-mobile.webp", alt: "Bill-splitting calculator on a phone", width: 600, height: 1298 },
+    ],
+    liveUrl: "https://hitungin.muhammad0chairul.workers.dev/",
+    repoUrl: "https://github.com/ChaiDevelopment/cme",
+    statusNote:
+      "Live on a Cloudflare Workers subdomain. Results are estimates; tax and contribution caps should be checked against the latest official figures. No ads or analytics are installed.",
   },
   {
     slug: "mochi-notes",
