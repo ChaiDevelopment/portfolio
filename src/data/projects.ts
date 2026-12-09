@@ -7,6 +7,7 @@ import type { MinorProject, Project } from "./types";
  * - MEMORA and APJ Tour Travel: public repositories and live sites checked → "verified".
  * - Hell House Money: audited from local source (D:\jajan_furkon) and the live site → "verified".
  * - Hitungin: built in this workspace (D:\Chai Money Engine), live site and public repo checked → "verified".
+ * - Kilas Chat: built in this workspace (D:\Chai Money Engine\kilas-chat), live site and public repo checked → "verified".
  * - Mochi Notes: audited from the local source code (D:\notes) → "verified", status in development.
  * - USAKU, NetBoost, KIDORA, ChaiFit, Jadwal Piket: audited from local source and READMEs;
  *   device screenshots from D:\Debug-Portfolio-Apps (cleaned, personal data excluded) → "verified".
@@ -194,6 +195,53 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/ChaiDevelopment/cme",
     statusNote:
       "Live on a Cloudflare Workers subdomain. Results are estimates; tax and contribution caps should be checked against the latest official figures. No ads or analytics are installed.",
+  },
+  {
+    slug: "kilas-chat",
+    name: "Kilas Chat",
+    tagline: "A playful year-in-review for your WhatsApp chats — computed entirely on your phone",
+    category: "Progressive web app",
+    status: "live",
+    verification: "verified",
+    summary:
+      "Turns a WhatsApp chat export into a story-style recap — who talks the most, who replies fastest, the busiest hour, streaks, favourite emoji and words — with a shareable story card. Nothing is uploaded: every message is parsed and analysed in the browser.",
+    overview:
+      "Kilas Chat answers the questions every friend group and couple jokes about: who is the chattiest, who always replies first, who is up at 2 a.m. The visitor exports a chat from WhatsApp, opens it in Kilas Chat and gets a 14-slide recap they can tap through and share as a story-sized image.",
+    problem:
+      "Chat recaps are fun and highly shareable, but a chat history is deeply private — people should not have to upload it to someone else's server to see their stats. WhatsApp exports are also messy: formats differ between Android and iPhone, languages, date orders and 12/24-hour clocks.",
+    solution:
+      "A dependency-free progressive web app that does all the work on the device. A robust parser handles the export variants, a stats engine computes the recap in a single pass, and a canvas renderer draws the share card locally. Installed on Android, it registers as a share target, so users can send an export straight from WhatsApp's share sheet.",
+    architecture: [
+      { name: "Parser", detail: "Reads Android and iPhone exports in Indonesian and English: bracketed and dashed timestamps, seconds, AM/PM with narrow no-break spaces, multi-line messages, media placeholders, deleted and edited messages, and hidden-direction-mark system lines. Day/month order is inferred from the data, falling back to the order with the fewest backwards time jumps." },
+      { name: "ZIP reader", detail: "A minimal ZIP reader for iPhone exports that locates _chat.txt through the central directory and inflates it with the browser's native DecompressionStream." },
+      { name: "Stats engine", detail: "One pass over the messages: per-person counts, median reply time, conversation starters after six quiet hours, night-owl messages, hourly and weekday histograms, longest daily streak, emoji and word frequencies with stop-word filtering, and a distinctiveness score for each person's signature word." },
+      { name: "Presentation", detail: "Vanilla JavaScript story player with progress bars, and a 1080×1920 share card drawn on a canvas that shows only aggregate numbers, never message text." },
+      { name: "PWA", detail: "Web app manifest with a Web Share Target; the service worker stores the shared file in Cache Storage and hands it to the page, and caches the app for offline use." },
+      { name: "Hosting", detail: "Static assets on Cloudflare Workers, deployed with Wrangler." },
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Canvas API", "Service Worker", "Web Share Target", "DecompressionStream", "Node.js (tests)", "Cloudflare Workers"],
+    features: [
+      "Story-style recap: total messages, chattiest person, fastest replier, conversation starter and night owl",
+      "Busiest hour chart, busiest day, favourite weekday and longest daily streak",
+      "Favourite emoji, most-used words and each person's signature word",
+      "Laugh meter and fun counters (sorry, thank you, love, 'otw', deleted messages)",
+      "Shareable 1080×1920 story card with aggregate numbers only",
+      "Works with Android .txt and iPhone .zip exports, in Indonesian and English",
+      "Installable PWA that appears in Android's share sheet, and works offline",
+      "Try-it demo with a fictional chat; no sign-up, no uploads, no analytics",
+      "Parser test suite with fictional fixtures, including a 200,000-message performance check",
+    ],
+    screenshots: [
+      { src: "/projects/kilas-chat-cover.webp", alt: "Three Kilas Chat story slides: chattiest person, busiest hour and the shareable recap card", width: 1440, height: 900 },
+      { src: "/projects/kilas-chat-home.webp", alt: "Kilas Chat landing page with the file picker, demo button and privacy note", width: 1440, height: 900 },
+      { src: "/projects/kilas-chat-bawel.webp", alt: "Story slide ranking the chattiest people in a demo chat", width: 600, height: 1298 },
+      { src: "/projects/kilas-chat-jam.webp", alt: "Story slide with a 24-hour chart of the busiest chat hour", width: 600, height: 1298 },
+      { src: "/projects/kilas-chat-kartu.webp", alt: "Final slide with the shareable story card and share buttons", width: 600, height: 1298 },
+    ],
+    liveUrl: "https://kilas-chat.muhammad0chairul.workers.dev/",
+    repoUrl: "https://github.com/ChaiDevelopment/kilas-chat",
+    statusNote:
+      "Live on a Cloudflare Workers subdomain. Tested with fictional chat fixtures in several export formats and in desktop and mobile browsers; testing with real phone exports and the Android share-sheet flow on a device is still to do. Screenshots use the built-in fictional demo chat.",
   },
   {
     slug: "mochi-notes",
