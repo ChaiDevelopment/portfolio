@@ -5,6 +5,7 @@ import type { MinorProject, Project } from "./types";
  *
  * Audit (Dec 2026):
  * - MEMORA and APJ Tour Travel: public repositories and live sites checked → "verified".
+ *   APJ updated Dec 2026 after the CMS & CRM release (D:\apjtravel).
  * - Hell House Money: audited from local source (D:\jajan_furkon) and the live site → "verified".
  * - Hitungin: built in this workspace (D:\Chai Money Engine), live site and public repo checked → "verified".
  * - Kilas Chat: built in this workspace (D:\Chai Money Engine\kilas-chat), live site and public repo checked → "verified".
@@ -74,31 +75,36 @@ export const projects: Project[] = [
   {
     slug: "apj-tour-travel",
     name: "APJ Tour Travel",
-    tagline: "A fast, search-friendly website for a travel agency",
-    category: "Business website",
+    tagline: "A travel agency website with its own CMS and CRM",
+    category: "Business website · CMS & CRM",
     status: "live",
     verification: "verified",
     summary:
-      "A responsive marketing website for a tour and travel agency, built to rank in search and turn visitors into WhatsApp conversations. Statically generated and deployed on Cloudflare Workers.",
+      "A cinematic website for a tour and travel agency with a custom admin panel: the team edits every page through a CMS and follows each trip request from first message to post-trip review in a built-in CRM. Runs on Cloudflare Workers with a D1 database.",
     overview:
-      "A cinematic, mobile-first website that presents the agency's travel offers and makes it easy for visitors to start a conversation with the team on WhatsApp — the channel the business already sells through.",
+      "Visitors browse destinations, tour packages and travel journal articles, then send a trip request or start a WhatsApp chat. Behind the site, a non-technical team manages the content, works every request through a sales pipeline and publishes moderated customer reviews, without needing a developer.",
     problem:
-      "Small travel agencies often rely on social media alone. Without their own fast, well-structured website they are hard to find in search and lose visitors who want details before reaching out.",
+      "The first version was a static site, so every content change went through a developer. Trip requests arrived on WhatsApp with no record, leads were easy to miss, and customers had no way to see whether their request was being handled.",
     solution:
-      "A statically generated Next.js site with complete SEO metadata, a clear content hierarchy and WhatsApp calls to action throughout, served from Cloudflare's edge for fast loading on mobile networks.",
+      "I added a role-based admin panel on top of the existing site. The CMS drives the homepage banner, destinations, packages, articles, media and testimonials. Every web trip request becomes a CRM lead with a status pipeline, activity log and follow-up reminders, and the customer gets a private link to track progress. The public homepage stayed identical through the migration because the database was seeded with the existing content.",
     architecture: [
-      { name: "Frontend", detail: "Next.js App Router with TypeScript, Tailwind CSS 4 and Framer Motion for restrained motion." },
-      { name: "Rendering", detail: "All pages are generated at build time — no database or storage bindings required at runtime." },
-      { name: "SEO", detail: "Canonical URLs, Open Graph, sitemap and robots driven by a single site-URL build variable." },
-      { name: "Hosting", detail: "Cloudflare Workers through the OpenNext adapter, deployable on every push to main." },
+      { name: "Frontend", detail: "Next.js 16 App Router with TypeScript, Tailwind CSS 4 and Framer Motion for restrained motion." },
+      { name: "Backend", detail: "Server Components and Server Actions; no separate API server. Content is rendered on request from the database." },
+      { name: "Data", detail: "Cloudflare D1 (SQLite) with versioned SQL migrations; a seed migration carries the original site content into production." },
+      { name: "Auth", detail: "Owner and Staff roles, PBKDF2 password hashing, HTTP-only session cookies and login rate limiting." },
+      { name: "Privacy", detail: "Customer status pages use random 128-bit tokens, are excluded from search engines and expose only a first name and trip status." },
+      { name: "Hosting", detail: "Cloudflare Workers through the OpenNext adapter, with Cloudflare Images for image optimisation and a tagged rollback point before each major release." },
     ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Lucide", "OpenNext", "Cloudflare Workers"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Cloudflare D1", "OpenNext", "Cloudflare Workers"],
     features: [
-      "Responsive, mobile-first travel landing page",
-      "WhatsApp calls to action for direct conversion",
+      "CMS for the homepage banner, destinations, packages, articles, media and testimonials, with draft and publish states",
+      "CRM pipeline from New to Contacted, Proposal, Won and Completed, with an activity log and follow-up reminders",
+      "Trip request form that creates the contact and lead automatically",
+      "Private status page so customers can track their own request",
+      "Customer reviews with rating and photo, moderated before they appear",
+      "WhatsApp click tracking and calls to action across the site",
+      "Owner and Staff accounts with role-based access",
       "Canonical URLs, Open Graph metadata, sitemap and robots.txt",
-      "Static generation for fast loads and simple hosting",
-      "Git-based continuous deployment to Cloudflare",
     ],
     screenshots: [
       {
@@ -110,7 +116,7 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://apj-tour-travel.muhammad0chairul.workers.dev/",
     repoUrl: "https://github.com/ChaiDevelopment/apj",
-    statusNote: "Live on a Cloudflare Workers subdomain. A custom domain can be attached later.",
+    statusNote: "Live on a Cloudflare Workers subdomain and in daily use by the agency team. A custom domain can be attached later.",
   },
   {
     slug: "hell-house-money",
